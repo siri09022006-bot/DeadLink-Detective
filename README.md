@@ -37,3 +37,44 @@ From the repository root, run `docker compose up --build`. The application is av
 ## Safety and scope
 
 Each scan fetches one submitted webpage and checks the links found in its returned HTML. It does not recursively crawl linked pages or execute page JavaScript. Requests are limited to HTTP and HTTPS, reject local and private network destinations (including resolved DNS addresses), use bounded concurrency, cap timeouts and response sizes, and validate redirect destinations. Some sites block automated requests; responses such as 403 and 429 are therefore reported as **Unknown**.
+
+## 🐳 Run with Docker
+
+### Prerequisites
+- Docker
+- Docker Compose
+
+### Start the application
+
+Clone the repository:
+
+```bash
+git clone https://github.com/siri09022006-bot/DeadLink-Detective.git
+cd DeadLink-Detective
+```
+
+Build and start both containers:
+
+```bash
+docker compose up --build -d
+```
+
+### Access the application
+
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:8000
+- API Documentation: http://localhost:8000/docs
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
+### Stop containers and remove stored data
+
+```bash
+docker compose down -v
+```
+
+**Note:** The backend uses a Docker named volume to persist scan history across container restarts. The committed dependency wheelhouse is intended for Linux x86_64 with Python 3.12.
