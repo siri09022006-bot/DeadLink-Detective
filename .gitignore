@@ -226,3 +226,11 @@ __marimo__/
 # venv
 
 venv/
+
+# DeadLink Detective local artifacts
+backend/.venv/
+backend/*.db
+frontend/node_modules/
+frontend/dist/
+.env*
+!.env.example
