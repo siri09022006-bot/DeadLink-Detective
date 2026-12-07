@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, AlertCircle, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, CircleHelp, Clock3, ExternalLink, FileDown, Filter, Globe2, History, Link2, LoaderCircle, Search, ShieldCheck, Trash2, X, XCircle } from 'lucide-react'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const API = import.meta.env.VITE_API_URL || ''
 const filters = ['All links', 'Broken', 'Inaccessible', 'Redirected', 'Unknown', 'Working']
 const styles = {
   Working: { icon: CheckCircle2, cls: 'working', label: 'Working' },
