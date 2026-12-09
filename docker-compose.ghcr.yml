@@ -1,0 +1,28 @@
+name: deadlink-detective-ghcr
+
+services:
+  backend:
+    image: ghcr.io/siri09022006-bot/deadlink-detective-backend:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - deadlink-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    image: ghcr.io/siri09022006-bot/deadlink-detective-frontend:latest
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  deadlink-data:
